@@ -6,6 +6,8 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/download_task.dart';
+import '../models/audience_mode.dart';
+import 'audience_policy.dart';
 import '../utils/file_icon_utils.dart';
 import 'analytics_service.dart';
 import 'cache_service.dart';
@@ -73,6 +75,26 @@ class DownloadService {
   int _maxConcurrentDownloads = 1;
   int _activeDownloadCount = 0;
   bool _isProcessingQueue = false;
+
+  AudienceMode _audienceMode = AudienceMode.general;
+  bool _audienceReady = false;
+
+  /// Nothing downloads until the audience provider applied a mode.
+  bool isTaskAllowed(DownloadTask task) {
+    final age =
+        task.workMetadata?['age'] ?? task.workMetadata?['age_category_string'];
+    return _audienceReady &&
+        AudiencePolicy.allows(age is String ? age : null, _audienceMode);
+  }
+
+  Future<void> applyAudienceMode(AudienceMode mode) async {
+    _audienceMode = mode;
+    _audienceReady = true;
+    for (final task in tasks.where((t) => !isTaskAllowed(t)).toList()) {
+      await pauseTask(task.id);
+    }
+    unawaited(_processQueue());
+  }
 
   /// Stream of task lists.
   Stream<List<DownloadTask>> get tasksStream => persistence.tasksStream;
@@ -292,6 +314,7 @@ class DownloadService {
             tag: 'Download');
       }
       for (final task in pendingTasks) {
+        if (!isTaskAllowed(task)) continue;
         if (_activeDownloadCount >= _maxConcurrentDownloads) break;
         _activeDownloadCount++;
         unawaited(_startDownload(task).whenComplete(() {
@@ -306,7 +329,8 @@ class DownloadService {
 
   Future<void> _startDownload(DownloadTask task) async {
     if (task.status == DownloadStatus.downloading ||
-        task.status == DownloadStatus.completed) {
+        task.status == DownloadStatus.completed ||
+        !isTaskAllowed(task)) {
       return;
     }
 
@@ -600,6 +624,7 @@ class DownloadService {
       return;
     }
     final task = persistence[index];
+    if (!isTaskAllowed(task)) return;
     if (task.status == DownloadStatus.paused ||
         task.status == DownloadStatus.failed) {
       persistence.updateTask(task.copyWith(status: DownloadStatus.pending),

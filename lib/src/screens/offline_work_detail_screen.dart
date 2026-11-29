@@ -30,6 +30,7 @@ import '../widgets/privacy_blur_cover.dart';
 import '../widgets/image_gallery_screen.dart';
 import '../widgets/ai_model_picker_dialog.dart';
 import '../widgets/batch_transcription_sheet.dart';
+import '../widgets/content_access_gate.dart';
 
 /// 离线作品详情页 - 使用下载时保存的元数据展示作品信息
 /// 不依赖网络请求，完全离线可用
@@ -419,6 +420,9 @@ class _OfflineWorkDetailScreenState
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, widget.work.age)) {
+      return const ContentUnavailableScreen();
+    }
     final theme = Theme.of(context);
     final brightness = theme.brightness;
     final systemOverlayStyle = SystemUiOverlayStyle(

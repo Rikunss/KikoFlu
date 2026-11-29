@@ -17,6 +17,7 @@ import '../widgets/va_chip.dart';
 import '../widgets/tag_chip.dart';
 import '../utils/scroll_optimization.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/content_access_gate.dart';
 
 class PlaylistDetailScreen extends ConsumerStatefulWidget {
   final String playlistId;
@@ -623,6 +624,9 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, null)) {
+      return const ContentUnavailableScreen();
+    }
     final state = ref.watch(playlistDetailProvider(widget.playlistId));
 
     return Scaffold(

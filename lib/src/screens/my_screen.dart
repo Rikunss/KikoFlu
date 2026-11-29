@@ -19,6 +19,8 @@ import 'local_downloads_screen.dart';
 import 'subtitle_library_screen.dart';
 import 'playlists_screen.dart';
 import 'history_screen.dart';
+import '../sources/source_library_screen.dart';
+import '../transcription/generated_subtitle_library_screen.dart';
 import '../widgets/sort_dialog.dart';
 import '../models/sort_options.dart';
 export '../providers/my_reviews_provider.dart' show MyReviewLayoutType;
@@ -133,6 +135,20 @@ class _MyScreenState extends ConsumerState<MyScreen>
         builder: (_) => const SubtitleLibraryScreen(),
       ));
     }
+
+    tabs.add(_MyTabPill(
+      label: s.sourceLibrary,
+      outlined: Icons.library_music_outlined,
+      filled: Icons.library_music,
+      builder: (_) => const SourceLibraryScreen(),
+    ));
+
+    tabs.add(_MyTabPill(
+      label: s.transcriptionGenerated,
+      outlined: Icons.closed_caption_outlined,
+      filled: Icons.closed_caption,
+      builder: (_) => const GeneratedSubtitleLibraryScreen(embedded: true),
+    ));
 
     return tabs;
   }

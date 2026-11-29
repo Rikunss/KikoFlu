@@ -15,6 +15,13 @@ class AudioTrack extends Equatable {
   final String? lyricUrl;
   final int? workId;
   final String? hash;
+  final String? sourcePath;
+  final String? subtitleWorkDirPath;
+  final String? age;
+  final String? sourceKey;
+  final String? audioVersion;
+  final String? language;
+  final Map<String, String> requestHeaders;
 
   const AudioTrack({
     required this.id,
@@ -27,6 +34,13 @@ class AudioTrack extends Equatable {
     this.lyricUrl,
     this.workId,
     this.hash,
+    this.sourcePath,
+    this.subtitleWorkDirPath,
+    this.age,
+    this.sourceKey,
+    this.audioVersion,
+    this.language,
+    this.requestHeaders = const {},
   });
 
   factory AudioTrack.fromJson(Map<String, dynamic> json) =>
@@ -45,6 +59,13 @@ class AudioTrack extends Equatable {
     String? lyricUrl,
     int? workId,
     String? hash,
+    String? sourcePath,
+    String? subtitleWorkDirPath,
+    String? age,
+    String? sourceKey,
+    String? audioVersion,
+    String? language,
+    Map<String, String>? requestHeaders,
   }) {
     return AudioTrack(
       id: id ?? this.id,
@@ -57,22 +78,36 @@ class AudioTrack extends Equatable {
       lyricUrl: lyricUrl ?? this.lyricUrl,
       workId: workId ?? this.workId,
       hash: hash ?? this.hash,
+      sourcePath: sourcePath ?? this.sourcePath,
+      subtitleWorkDirPath: subtitleWorkDirPath ?? this.subtitleWorkDirPath,
+      age: age ?? this.age,
+      sourceKey: sourceKey ?? this.sourceKey,
+      audioVersion: audioVersion ?? this.audioVersion,
+      language: language ?? this.language,
+      requestHeaders: requestHeaders ?? this.requestHeaders,
     );
   }
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        url,
-        artist,
-        album,
-        artworkUrl,
-        duration,
-        lyricUrl,
-        workId,
-        hash,
-      ];
+    id,
+    title,
+    url,
+    artist,
+    album,
+    artworkUrl,
+    duration,
+    lyricUrl,
+    workId,
+    hash,
+    sourcePath,
+    subtitleWorkDirPath,
+    age,
+    sourceKey,
+    audioVersion,
+    language,
+    requestHeaders,
+  ];
 }
 
 @JsonSerializable()

@@ -7795,6 +7795,456 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Storage Used'**
   String get aiStorageUsed;
+
+  /// No description provided for @listeningLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Library'**
+  String get listeningLibrary;
+
+  /// No description provided for @listeningSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to listen to?'**
+  String get listeningSearchHint;
+
+  /// No description provided for @audienceModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience mode'**
+  String get audienceModeLabel;
+
+  /// No description provided for @audienceGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get audienceGeneral;
+
+  /// No description provided for @audienceRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature'**
+  String get audienceRestricted;
+
+  /// No description provided for @audienceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This work is hidden in General mode.'**
+  String get audienceUnavailable;
+
+  /// No description provided for @audiencePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your library…'**
+  String get audiencePreparing;
+
+  /// No description provided for @audienceChangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish changing audience mode. Please retry.'**
+  String get audienceChangeFailed;
+
+  /// No description provided for @listeningNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get listeningNowPlaying;
+
+  /// No description provided for @listeningQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get listeningQueue;
+
+  /// No description provided for @listeningSubtitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles'**
+  String get listeningSubtitles;
+
+  /// No description provided for @listeningNoSubtitles.
+  ///
+  /// In en, this message translates to:
+  /// **'No subtitles available for this track.'**
+  String get listeningNoSubtitles;
+
+  /// No description provided for @listeningContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue listening'**
+  String get listeningContinue;
+
+  /// No description provided for @listeningDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover your next favorite'**
+  String get listeningDiscover;
+
+  /// No description provided for @listeningBrowseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all'**
+  String get listeningBrowseAll;
+
+  /// No description provided for @listeningSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get listeningSources;
+
+  /// No description provided for @listeningSourceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'This release uses your connected Kikoeru server. More sources are planned.'**
+  String get listeningSourceInfo;
+
+  /// No description provided for @listeningNothingPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a track to start listening.'**
+  String get listeningNothingPlaying;
+
+  /// No description provided for @listeningOfflineLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open offline library'**
+  String get listeningOfflineLibrary;
+
+  /// No description provided for @listeningThemeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The listening interface follows the General or Mature color theme.'**
+  String get listeningThemeNote;
+
+  /// No description provided for @listeningPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous track'**
+  String get listeningPrevious;
+
+  /// No description provided for @listeningNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get listeningNext;
+
+  /// No description provided for @playlistDisplayFormatList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get playlistDisplayFormatList;
+
+  /// No description provided for @sourceBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse sources'**
+  String get sourceBrowse;
+
+  /// No description provided for @sourceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio language'**
+  String get sourceLanguage;
+
+  /// No description provided for @sourceAllLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get sourceAllLanguages;
+
+  /// No description provided for @sourceEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get sourceEnglish;
+
+  /// No description provided for @sourceJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get sourceJapanese;
+
+  /// No description provided for @sourceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get sourceUnknown;
+
+  /// No description provided for @sourceLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Source library'**
+  String get sourceLibrary;
+
+  /// No description provided for @sourceLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get sourceLoadMore;
+
+  /// No description provided for @sourceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching works on this page. Try another page or source.'**
+  String get sourceEmpty;
+
+  /// No description provided for @sourceOpenWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open original website'**
+  String get sourceOpenWebsite;
+
+  /// No description provided for @sourceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get sourceUnavailable;
+
+  /// No description provided for @sourceArchiveReason.
+  ///
+  /// In en, this message translates to:
+  /// **'ASMRchive has no verified supported external client interface. Its operator discourages listening clients and scraping.'**
+  String get sourceArchiveReason;
+
+  /// No description provided for @sourceAdvancedSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Kikoeru filters and advanced search'**
+  String get sourceAdvancedSearch;
+
+  /// No description provided for @sourceQualityUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality unknown'**
+  String get sourceQualityUnknown;
+
+  /// No description provided for @sourceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get sourceOffline;
+
+  /// No description provided for @sourceDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get sourceDownload;
+
+  /// No description provided for @sourcePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get sourcePlay;
+
+  /// No description provided for @sourceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for offline listening'**
+  String get sourceSaved;
+
+  /// No description provided for @sourcePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing recording…'**
+  String get sourcePreparing;
+
+  /// No description provided for @sourceNoSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a source to browse'**
+  String get sourceNoSelection;
+
+  /// No description provided for @sourceDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get sourceDownloadFailed;
+
+  /// No description provided for @sourceVariants.
+  ///
+  /// In en, this message translates to:
+  /// **'Available recordings'**
+  String get sourceVariants;
+
+  /// No description provided for @transcriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local subtitles'**
+  String get transcriptionTitle;
+
+  /// No description provided for @transcriptionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get transcriptionOff;
+
+  /// No description provided for @transcriptionBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate before listening'**
+  String get transcriptionBefore;
+
+  /// No description provided for @transcriptionWhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate while listening'**
+  String get transcriptionWhile;
+
+  /// No description provided for @transcriptionEnableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs independently on this device. Download or import a multilingual Whisper model first.'**
+  String get transcriptionEnableHint;
+
+  /// No description provided for @transcriptionTiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiny multilingual (about 75 MB)'**
+  String get transcriptionTiny;
+
+  /// No description provided for @transcriptionModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech model'**
+  String get transcriptionModel;
+
+  /// No description provided for @transcriptionDownloadModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download model'**
+  String get transcriptionDownloadModel;
+
+  /// No description provided for @transcriptionImportModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Import verified model'**
+  String get transcriptionImportModel;
+
+  /// No description provided for @transcriptionDeleteModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete model'**
+  String get transcriptionDeleteModel;
+
+  /// No description provided for @transcriptionGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate subtitles'**
+  String get transcriptionGenerate;
+
+  /// No description provided for @transcriptionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Play without subtitles'**
+  String get transcriptionSkip;
+
+  /// No description provided for @transcriptionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing subtitles'**
+  String get transcriptionProgress;
+
+  /// No description provided for @transcriptionLag.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation may lag behind playback'**
+  String get transcriptionLag;
+
+  /// No description provided for @transcriptionNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech detected'**
+  String get transcriptionNoSpeech;
+
+  /// No description provided for @transcriptionReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles ready'**
+  String get transcriptionReady;
+
+  /// No description provided for @transcriptionMissingModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download or import a Whisper model in Local subtitles'**
+  String get transcriptionMissingModel;
+
+  /// No description provided for @transcriptionStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Model and generated subtitles are stored on this device'**
+  String get transcriptionStorage;
+
+  /// No description provided for @transcriptionResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume interrupted generation'**
+  String get transcriptionResume;
+
+  /// No description provided for @transcriptionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken language'**
+  String get transcriptionLanguage;
+
+  /// No description provided for @transcriptionAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect automatically'**
+  String get transcriptionAuto;
+
+  /// No description provided for @transcriptionNoTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a recording to generate its subtitles'**
+  String get transcriptionNoTrack;
+
+  /// No description provided for @transcriptionModelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Model ready'**
+  String get transcriptionModelReady;
+
+  /// No description provided for @transcriptionNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Model not downloaded'**
+  String get transcriptionNotReady;
+
+  /// No description provided for @transcriptionJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation jobs'**
+  String get transcriptionJobs;
+
+  /// No description provided for @transcriptionEngineMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The local speech engine is unavailable. Rebuild the app with the native ASR plugin.'**
+  String get transcriptionEngineMissing;
+
+  /// No description provided for @transcriptionGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated subtitles'**
+  String get transcriptionGenerated;
+
+  /// No description provided for @transcriptionBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base multilingual (about 142 MB)'**
+  String get transcriptionBase;
+
+  /// No description provided for @sourceOpenPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open player'**
+  String get sourceOpenPlayer;
+
+  /// No description provided for @sourcePublishedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files published by this source. Some pages provide one combined recording.'**
+  String get sourcePublishedFiles;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

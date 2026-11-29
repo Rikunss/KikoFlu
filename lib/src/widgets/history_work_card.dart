@@ -22,6 +22,7 @@ import '../utils/snackbar_util.dart';
 import '../../l10n/app_localizations.dart';
 import 'add_to_playlist_dialog.dart';
 import 'privacy_blur_cover.dart';
+import 'content_access_gate.dart';
 
 /// Helper untuk membangun cover placeholder dengan dukungan BlurHash
 Widget _buildCoverPlaceholder(BuildContext context, String? blurHash) {
@@ -51,6 +52,9 @@ class HistoryWorkCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!ContentAccessGate.permits(context, record.work.age)) {
+      return const SizedBox.shrink();
+    }
     final host = ref.watch(authProvider.select((s) => s.host ?? ''));
     final token = ref.watch(authProvider.select((s) => s.token ?? ''));
     final work = record.work;

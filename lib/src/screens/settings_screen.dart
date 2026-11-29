@@ -14,6 +14,7 @@ import 'settings/ai_features_screen.dart';
 import 'listening_statistics_screen.dart';
 import 'about_screen.dart';
 import 'settings/widgets/settings_dashboard_card.dart';
+import '../transcription/transcription_screen.dart';
 
 /// MD3 Dashboard-style Settings screen.
 ///
@@ -119,6 +120,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         subtitle: s.aiFeaturesSubtitle,
         screen: const AIFeaturesScreen(),
         keywords: ['ai', 'whisper', 'transcript', 'transcription', 'lyric', 'subtitle', 'generate', 'speech to text', 'model'],
+      ),
+      _SettingsCardData(
+        icon: Icons.closed_caption_rounded,
+        iconColor: const Color(0xFF00838F),
+        title: s.transcriptionTitle,
+        subtitle: s.transcriptionStorage,
+        screen: const TranscriptionScreen(),
+        keywords: ['local', 'subtitle', 'whisper', 'live', 'before', 'while'],
       ),
       _SettingsCardData(
         icon: Icons.bar_chart_rounded,

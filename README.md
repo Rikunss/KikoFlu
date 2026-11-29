@@ -30,6 +30,10 @@
 - 📁 **Custom File Picker** — Built-in file manager with breadcrumb nav, search, hidden files toggle
 - 🌐 **i18n** — 简体中文 / 繁體中文 / English / 日本語 / Русский / Indonesian
 - 📱 **Android** — Floating lyrics, home screen widget, keep-screen-on, progress sync
+- 🎧 **Listening Interface** — Responsive home / search / library shell with a docked player
+- 🌍 **Multiple Sources** — Browse and download from Kikoeru plus public web sources, with HLS streams and chapters
+- 💬 **Local Subtitles** — Generate subtitles on-device (whisper.cpp) before or while you listen
+- 🛡️ **Content Filter** — General mode hides unrated and mature works across browsing, history, downloads and playback
 
 ## Download
 

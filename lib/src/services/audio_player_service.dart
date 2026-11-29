@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:just_audio/just_audio.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
@@ -8,6 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smtc_windows/smtc_windows.dart';
 
 import '../models/audio_track.dart';
+import '../models/audience_mode.dart';
+import 'audience_playback_guard.dart';
+import 'audience_policy.dart';
 import '../providers/windows_usb_dac_provider.dart';
 import 'analytics_service.dart';
 import 'cache_service.dart';
@@ -33,12 +37,35 @@ class AudioPlayerService {
   static AudioPlayerService get instance =>
       _instance ??= AudioPlayerService._();
 
-  AudioPlayerService._() {
+  AudioPlayerService._() : _player = AudioPlayer() {
     _initManagers();
   }
 
-  final AudioPlayer _player = AudioPlayer();
+  /// Wraps [player] without starting platform services (audio_service, SMTC).
+  @visibleForTesting
+  AudioPlayerService.forTesting(
+    this._player, {
+    List<AudioTrack> queue = const [],
+    SMTCWindows? smtc,
+  }) {
+    _smtc = smtc;
+    _initManagers();
+    _queueManager.seed(queue);
+    _setupPlayerListeners();
+  }
+
+  final AudioPlayer _player;
   AudioHandler? _audioHandler;
+
+  // ── Audience gating ──
+  final AudiencePlaybackGuard audienceGuard = AudiencePlaybackGuard();
+  final Set<Future<void>> _activeSourceLoads = {};
+  int _pauseGeneration = 0;
+  bool get hasPendingSourceLoads => _activeSourceLoads.isNotEmpty;
+
+  /// Optional gate run before playback starts (e.g. subtitle generation).
+  /// Returns false to keep the track paused.
+  Future<bool> Function(AudioTrack track)? playbackPreparation;
   String? _tempPlaybackFilePath;
   Directory? _tempAudioDirectory;
   bool _isSwitchingTrack = false;
@@ -442,7 +469,22 @@ class AudioPlayerService {
 
   // ── Track Loading ──
 
-  Future<void> _loadTrack(AudioTrack track, {int startPositionMs = 0}) async {
+  Future<void> _loadTrack(AudioTrack track, {int startPositionMs = 0}) {
+    if (!audienceGuard.allows(track.age)) return Future<void>.value();
+    final operation = _loadTrackSource(track, startPositionMs: startPositionMs);
+    _activeSourceLoads.add(operation);
+    // Bookkeeping stays off the returned future so callers still see failures.
+    unawaited(operation.then<void>(
+      (_) => _activeSourceLoads.remove(operation),
+      onError: (Object _, StackTrace __) => _activeSourceLoads.remove(operation),
+    ));
+    return operation;
+  }
+
+  Future<void> _loadTrackSource(
+    AudioTrack track, {
+    int startPositionMs = 0,
+  }) async {
     _log.info(
         '_loadTrack: title="${track.title}" startPos=${startPositionMs}ms',
         tag: 'Audio');
@@ -455,7 +497,9 @@ class AudioPlayerService {
 
     _trackLoadingController.add(true);
 
-    final useHiRes = await _hiResManager.shouldUseHiResForTrack(track);
+    // Header-protected streams (website sources) need just_audio's header proxy.
+    final useHiRes = track.requestHeaders.isEmpty &&
+        await _hiResManager.shouldUseHiResForTrack(track);
     if (useHiRes) {
       await _updateMediaItem(
         track,
@@ -530,7 +574,12 @@ class AudioPlayerService {
         }
       }
 
-      if (!loaded) await _player.setUrl(track.url);
+      if (!loaded) {
+        await _player.setUrl(
+          track.url,
+          headers: track.requestHeaders.isEmpty ? null : track.requestHeaders,
+        );
+      }
 
       if (startPositionMs > 0) {
         try {
@@ -569,6 +618,18 @@ class AudioPlayerService {
   // ── Playback Control ──
 
   Future<void> play() async {
+    final track = currentTrack;
+    if (track == null || !audienceGuard.allows(track.age)) return;
+    final audienceRevision = audienceGuard.revision;
+    final pauseGeneration = _pauseGeneration;
+    final prepare = playbackPreparation;
+    if (prepare != null && !await prepare(track)) return;
+    // A pause/stop or audience change while preparing wins over this play.
+    if (pauseGeneration != _pauseGeneration ||
+        currentTrack != track ||
+        !audienceGuard.permitsCompletion(audienceRevision, track.age)) {
+      return;
+    }
     if (_dacResumeInFlight) {
       _log.info('play() deferred — DAC re-plug in flight', tag: 'Audio');
       return;
@@ -599,6 +660,7 @@ class AudioPlayerService {
   }
 
   Future<void> pause() async {
+    _pauseGeneration++;
     _crossfadeManager.cancel();
     if (_dacResumeInFlight) {
       _log.info('pause() deferred — DAC re-plug in flight', tag: 'Audio');
@@ -614,6 +676,7 @@ class AudioPlayerService {
   }
 
   Future<void> stop() async {
+    _pauseGeneration++;
     _crossfadeManager.cancel();
     if (_hiResManager.hiResActive) {
       await _hiResManager.stopHiResPlayback();
@@ -689,6 +752,7 @@ class AudioPlayerService {
 
   Future<void> _detectAudioFormat(AudioTrack track) async {
     final info = await _detectAudioFormatDirect(track);
+    if (_audioFormatController.isClosed) return; // disposed mid-detection
     _gainManager.setLastAudioFormat(info);
     _audioFormatController.add(info);
   }
@@ -700,7 +764,38 @@ class AudioPlayerService {
   // ── Queue Operations (delegate to manager) ──
 
   Future<void> updateQueue(List<AudioTrack> tracks, {int startIndex = 0}) async {
+    if (audienceGuard.blocked) return;
+    if (tracks.isNotEmpty) {
+      final selected = tracks[startIndex.clamp(0, tracks.length - 1)];
+      if (!audienceGuard.allows(selected.age)) return;
+      tracks = tracks.where((t) => audienceGuard.allows(t.age)).toList();
+      startIndex = tracks.indexOf(selected);
+    }
     await _queueManager.updateQueue(tracks, startIndex: startIndex);
+  }
+
+  /// Removes tracks the [target] audience may not hear; stops playback first
+  /// if the current (or still-loading) track is among them.
+  Future<void> filterAudienceQueue(AudienceMode target) async {
+    final current = currentTrack;
+    final keepCurrent = !hasPendingSourceLoads &&
+        current != null &&
+        AudiencePolicy.allows(current.age, target);
+    if (!keepCurrent) await stop();
+    // Let cancelled loads settle so a slow URL can't replace a newer source.
+    await Future.wait(_activeSourceLoads.toList().map(
+          (load) => load.catchError((Object _) {}),
+        ));
+    _queueManager.retainWhere(
+      (t) => AudiencePolicy.allows(t.age, target),
+      keepCurrent: keepCurrent,
+    );
+    if (currentTrack == null) {
+      if (_audioHandler case final AudioPlayerHandler handler) {
+        handler.mediaItem.add(null);
+      }
+      await _smtc?.clearMetadata();
+    }
   }
 
   Future<void> skipToNext() async {
@@ -761,12 +856,18 @@ class AudioPlayerService {
   }
 
   Future<void> insertTracksAfterCurrent(List<AudioTrack> tracks) async {
+    if (audienceGuard.blocked) return;
     _crossfadeManager.cancel();
-    await _queueManager.insertTracksAfterCurrent(tracks);
+    await _queueManager.insertTracksAfterCurrent(
+      tracks.where((t) => audienceGuard.allows(t.age)).toList(),
+    );
   }
 
   Future<Map<String, int>> appendTracks(List<AudioTrack> tracks) async {
-    return _queueManager.appendTracks(tracks);
+    if (audienceGuard.blocked) return {};
+    return _queueManager.appendTracks(
+      tracks.where((t) => audienceGuard.allows(t.age)).toList(),
+    );
   }
 
   // ── Crossfade ──

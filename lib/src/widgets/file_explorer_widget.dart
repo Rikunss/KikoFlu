@@ -28,6 +28,7 @@ import 'text_preview_screen.dart';
 import 'pdf_preview_screen.dart';
 import 'explorer/explorer_helpers.dart';
 import 'explorer/explorer_file_tree.dart';
+import 'content_access_gate.dart';
 
 class FileExplorerWidget extends ConsumerStatefulWidget {
   final Work work;
@@ -1317,6 +1318,9 @@ class _FileExplorerWidgetState extends ConsumerState<FileExplorerWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, widget.work.age)) {
+      return const SizedBox.shrink();
+    }
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;

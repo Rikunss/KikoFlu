@@ -4392,4 +4392,240 @@ class SRu extends S {
 
   @override
   String get aiStorageUsed => 'Storage Used';
+
+  @override
+  String get listeningLibrary => 'Ваша медиатека';
+
+  @override
+  String get listeningSearchHint => 'Что вы хотите послушать?';
+
+  @override
+  String get audienceModeLabel => 'Возрастной режим';
+
+  @override
+  String get audienceGeneral => 'Для всех';
+
+  @override
+  String get audienceRestricted => 'Ограниченный';
+
+  @override
+  String get audienceUnavailable => 'Эта работа скрыта в режиме «Для всех».';
+
+  @override
+  String get audiencePreparing => 'Подготовка медиатеки…';
+
+  @override
+  String get audienceChangeFailed =>
+      'Не удалось изменить режим. Повторите попытку.';
+
+  @override
+  String get listeningNowPlaying => 'Сейчас играет';
+
+  @override
+  String get listeningQueue => 'Очередь';
+
+  @override
+  String get listeningSubtitles => 'Субтитры';
+
+  @override
+  String get listeningNoSubtitles => 'Для этой дорожки нет субтитров.';
+
+  @override
+  String get listeningContinue => 'Продолжить прослушивание';
+
+  @override
+  String get listeningDiscover => 'Найдите новое избранное';
+
+  @override
+  String get listeningBrowseAll => 'Посмотреть всё';
+
+  @override
+  String get listeningSources => 'Источники';
+
+  @override
+  String get listeningSourceInfo =>
+      'Эта версия использует подключённый сервер Kikoeru. Планируется добавить другие источники.';
+
+  @override
+  String get listeningNothingPlaying => 'Выберите дорожку для прослушивания.';
+
+  @override
+  String get listeningOfflineLibrary => 'Открыть офлайн-медиатеку';
+
+  @override
+  String get listeningThemeNote =>
+      'Цвет интерфейса зависит от режима «Для всех» или «Ограниченный».';
+
+  @override
+  String get listeningPrevious => 'Предыдущая дорожка';
+
+  @override
+  String get listeningNext => 'Следующая дорожка';
+
+  @override
+  String get playlistDisplayFormatList => 'Список';
+
+  @override
+  String get sourceBrowse => 'Browse sources';
+
+  @override
+  String get sourceLanguage => 'Audio language';
+
+  @override
+  String get sourceAllLanguages => 'All languages';
+
+  @override
+  String get sourceEnglish => 'English';
+
+  @override
+  String get sourceJapanese => 'Japanese';
+
+  @override
+  String get sourceUnknown => 'Unknown';
+
+  @override
+  String get sourceLibrary => 'Source library';
+
+  @override
+  String get sourceLoadMore => 'Load more';
+
+  @override
+  String get sourceEmpty =>
+      'No matching works on this page. Try another page or source.';
+
+  @override
+  String get sourceOpenWebsite => 'Open original website';
+
+  @override
+  String get sourceUnavailable => 'Unavailable';
+
+  @override
+  String get sourceArchiveReason =>
+      'ASMRchive has no verified supported external client interface. Its operator discourages listening clients and scraping.';
+
+  @override
+  String get sourceAdvancedSearch => 'Kikoeru filters and advanced search';
+
+  @override
+  String get sourceQualityUnknown => 'Quality unknown';
+
+  @override
+  String get sourceOffline => 'Offline';
+
+  @override
+  String get sourceDownload => 'Download';
+
+  @override
+  String get sourcePlay => 'Play';
+
+  @override
+  String get sourceSaved => 'Saved for offline listening';
+
+  @override
+  String get sourcePreparing => 'Preparing recording…';
+
+  @override
+  String get sourceNoSelection => 'Select a source to browse';
+
+  @override
+  String get sourceDownloadFailed => 'Download failed';
+
+  @override
+  String get sourceVariants => 'Available recordings';
+
+  @override
+  String get transcriptionTitle => 'Local subtitles';
+
+  @override
+  String get transcriptionOff => 'Off';
+
+  @override
+  String get transcriptionBefore => 'Generate before listening';
+
+  @override
+  String get transcriptionWhile => 'Generate while listening';
+
+  @override
+  String get transcriptionEnableHint =>
+      'Runs independently on this device. Download or import a multilingual Whisper model first.';
+
+  @override
+  String get transcriptionTiny => 'Tiny multilingual (about 75 MB)';
+
+  @override
+  String get transcriptionModel => 'Speech model';
+
+  @override
+  String get transcriptionDownloadModel => 'Download model';
+
+  @override
+  String get transcriptionImportModel => 'Import verified model';
+
+  @override
+  String get transcriptionDeleteModel => 'Delete model';
+
+  @override
+  String get transcriptionGenerate => 'Generate subtitles';
+
+  @override
+  String get transcriptionSkip => 'Play without subtitles';
+
+  @override
+  String get transcriptionProgress => 'Preparing subtitles';
+
+  @override
+  String get transcriptionLag => 'Generation may lag behind playback';
+
+  @override
+  String get transcriptionNoSpeech => 'No speech detected';
+
+  @override
+  String get transcriptionReady => 'Subtitles ready';
+
+  @override
+  String get transcriptionMissingModel =>
+      'Download or import a Whisper model in Local subtitles';
+
+  @override
+  String get transcriptionStorage =>
+      'Model and generated subtitles are stored on this device';
+
+  @override
+  String get transcriptionResume => 'Resume interrupted generation';
+
+  @override
+  String get transcriptionLanguage => 'Spoken language';
+
+  @override
+  String get transcriptionAuto => 'Detect automatically';
+
+  @override
+  String get transcriptionNoTrack =>
+      'Select a recording to generate its subtitles';
+
+  @override
+  String get transcriptionModelReady => 'Model ready';
+
+  @override
+  String get transcriptionNotReady => 'Model not downloaded';
+
+  @override
+  String get transcriptionJobs => 'Generation jobs';
+
+  @override
+  String get transcriptionEngineMissing =>
+      'The local speech engine is unavailable. Rebuild the app with the native ASR plugin.';
+
+  @override
+  String get transcriptionGenerated => 'Generated subtitles';
+
+  @override
+  String get transcriptionBase => 'Base multilingual (about 142 MB)';
+
+  @override
+  String get sourceOpenPlayer => 'Open player';
+
+  @override
+  String get sourcePublishedFiles =>
+      'Files published by this source. Some pages provide one combined recording.';
 }

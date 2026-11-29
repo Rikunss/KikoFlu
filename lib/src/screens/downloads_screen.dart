@@ -535,6 +535,7 @@ class _DownloadTaskListState extends State<_DownloadTaskList> {
   }
 
   List<DownloadTask> _filteredTasks(List<DownloadTask> all) {
+    all = all.where(DownloadService.instance.isTaskAllowed).toList();
     List<DownloadTask> byStatus;
     switch (widget.filter) {
       case _DownloadFilter.active:

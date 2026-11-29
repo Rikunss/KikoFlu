@@ -45,6 +45,12 @@ import 'src/models/work.dart';
 import 'package:flutter/services.dart';
 import 'l10n/app_localizations.dart';
 import 'src/providers/audio_provider.dart';
+import 'src/models/audience_mode.dart';
+import 'src/providers/audience_provider.dart';
+import 'src/theme/listening_theme.dart';
+import 'src/widgets/content_access_gate.dart';
+import 'src/transcription/transcription_provider.dart';
+import 'src/transcription/transcription_screen.dart';
 import 'src/providers/auth_provider.dart';
 import 'src/providers/locale_provider.dart';
 import 'src/providers/settings_provider.dart';
@@ -158,6 +164,8 @@ class KikoeruApp extends ConsumerStatefulWidget {
 
 class _KikoeruAppState extends ConsumerState<KikoeruApp>
     with WindowListener, WidgetsBindingObserver {
+  final _listeningNavigator = GlobalKey<NavigatorState>();
+
   @override
   void initState() {
     super.initState();
@@ -173,6 +181,7 @@ class _KikoeruAppState extends ConsumerState<KikoeruApp>
   void _initializeAppServices() {
     _attachPlaybackHistory();
     _initProgressSync();
+    ref.read(transcriptionBootstrapProvider)();
     ref.read(audioPlayerControllerProvider.notifier).initialize();
     _checkForUpdatesSilently();
     _initUsbDacManager();
@@ -370,6 +379,23 @@ class _KikoeruAppState extends ConsumerState<KikoeruApp>
   Widget build(BuildContext context) {
     final themeSettings = ref.watch(themeSettingsProvider);
     final locale = ref.watch(localeProvider);
+    final audience = ref.watch(audienceProvider);
+    // Leaving the Mature audience closes any pages opened under it.
+    ref.listen<AudienceState>(audienceProvider, (previous, next) {
+      if (previous?.mode != next.mode && next.mode == AudienceMode.general) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted &&
+              ref.read(audienceProvider).mode == AudienceMode.general) {
+            _listeningNavigator.currentState?.popUntil((r) => r.isFirst);
+          }
+        });
+      }
+    });
+    // The listening interface has its own dark theme on Android/Windows.
+    final listening = Platform.isAndroid || Platform.isWindows;
+    final listeningTheme = listening
+        ? buildListeningTheme(audience.mode, locale ?? const Locale('en'))
+        : null;
 
     return DynamicColorBuilder(
       builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
@@ -390,28 +416,46 @@ class _KikoeruAppState extends ConsumerState<KikoeruApp>
         };
 
         return MaterialApp(
+          navigatorKey: _listeningNavigator,
           scaffoldMessengerKey: rootScaffoldMessengerKey,
           title: 'Kikoeru',
           debugShowCheckedModeBanner: false,
           localizationsDelegates: S.localizationsDelegates,
           supportedLocales: S.supportedLocales,
           locale: locale,
-          theme:
+          theme: listeningTheme ??
               AppTheme.lightTheme(lightScheme, themeSettings.colorSchemeType),
-          darkTheme: themeSettings.themeMode == AppThemeMode.trueBlack
-              ? AppTheme.trueBlackDarkTheme(
-                  darkScheme, themeSettings.colorSchemeType)
-              : AppTheme.darkTheme(
-                  darkScheme, themeSettings.colorSchemeType),
-          themeMode: mode,
+          darkTheme: listeningTheme ??
+              (themeSettings.themeMode == AppThemeMode.trueBlack
+                  ? AppTheme.trueBlackDarkTheme(
+                      darkScheme, themeSettings.colorSchemeType)
+                  : AppTheme.darkTheme(
+                      darkScheme, themeSettings.colorSchemeType)),
+          themeMode: listening ? ThemeMode.dark : mode,
           home: _buildHomeScreen(),
           builder: (context, child) {
-            return Stack(
-              children: [
-                if (child != null) child,
-                const _FpsOverlayGlobal(),
-                const _SessionExpiredListener(),
-              ],
+            final ready = audience.ready && !audience.switching;
+            return AudienceScope(
+              state: audience,
+              child: Stack(
+                children: [
+                  Visibility(
+                    visible: ready,
+                    maintainState: true,
+                    child: TranscriptionOverlay(
+                      onOpen: () => _listeningNavigator.currentState?.push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const TranscriptionScreen(),
+                        ),
+                      ),
+                      child: child ?? const SizedBox.shrink(),
+                    ),
+                  ),
+                  if (!ready) Positioned.fill(child: _audienceBlocker(audience)),
+                  const _FpsOverlayGlobal(),
+                  const _SessionExpiredListener(),
+                ],
+              ),
             );
           },
         );
@@ -419,12 +463,42 @@ class _KikoeruAppState extends ConsumerState<KikoeruApp>
     );
   }
 
-  Widget _buildHomeScreen() {
-    final authState = ref.watch(authProvider);
-    if (authState.currentUser == null) {
-      return const LoginScreen();
-    }
+  /// Covers the app while the audience policy is applied (or failed to apply).
+  Widget _audienceBlocker(AudienceState audience) {
+    return Material(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Builder(builder: (context) {
+            final s = S.of(context);
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (audience.error == null) const CircularProgressIndicator(),
+                const SizedBox(height: 16),
+                Text(
+                  audience.error == null
+                      ? s.audiencePreparing
+                      : s.audienceChangeFailed,
+                  textAlign: TextAlign.center,
+                ),
+                if (audience.error != null)
+                  TextButton(
+                    onPressed: () =>
+                        ref.read(audienceProvider.notifier).retry(),
+                    child: Text(s.retry),
+                  ),
+              ],
+            );
+          }),
+        ),
+      ),
+    );
+  }
 
+  Widget _buildHomeScreen() {
+    // Sources and local downloads work without a Kikoeru account; the
+    // listening home offers sign-in itself.
     if (AppLockService.instance.isEnabled) {
       return _LockScreenWrapper(
         key: ValueKey('lock_${AppLockService.instance.lockGeneration}'),

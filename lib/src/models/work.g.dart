@@ -35,6 +35,7 @@ Work _$WorkFromJson(Map<String, dynamic> json) => Work(
           .toList(),
       blurHash: json['blur_hash'] as String?,
       sourceUrl: json['source_url'] as String?,
+      sourceId: json['source_id'] as String?,
       otherLanguageEditions: (json['other_language_editions_in_db']
               as List<dynamic>?)
           ?.map((e) => OtherLanguageEdition.fromJson(e as Map<String, dynamic>))
@@ -65,6 +66,7 @@ Map<String, dynamic> _$WorkToJson(Work instance) => <String, dynamic>{
       'children': instance.children,
       'blur_hash': instance.blurHash,
       'source_url': instance.sourceUrl,
+      'source_id': instance.sourceId,
       'other_language_editions_in_db': instance.otherLanguageEditions,
     };
 

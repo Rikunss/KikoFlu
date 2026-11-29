@@ -13,6 +13,7 @@ import '../models/smart_playlist.dart';
 import 'playlist_detail_screen.dart';
 import 'smart_playlist_detail_screen.dart';
 import 'smart_playlist_editor_screen.dart';
+import '../widgets/content_access_gate.dart';
 
 class PlaylistsScreen extends ConsumerStatefulWidget {
   const PlaylistsScreen({super.key});
@@ -473,6 +474,9 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (!ContentAccessGate.permits(context, null)) {
+      return const ContentUnavailableScreen();
+    }
 
     final state = ref.watch(playlistsProvider);
     final theme = Theme.of(context);

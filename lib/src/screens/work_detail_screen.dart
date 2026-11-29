@@ -32,6 +32,7 @@ import '../widgets/work_detail/recommendation_section.dart';
 import '../widgets/work_detail/series_section.dart';
 
 import '../widgets/image_gallery_screen.dart';
+import '../widgets/content_access_gate.dart';
 
 class WorkDetailScreen extends ConsumerStatefulWidget {
   final Work work;
@@ -482,6 +483,9 @@ class _WorkDetailScreenState extends ConsumerState<WorkDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, (_detailedWork ?? widget.work).age)) {
+      return const ContentUnavailableScreen();
+    }
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;

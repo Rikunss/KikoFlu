@@ -1,6 +1,10 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'audio_track.dart';
 
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
 
 AudioTrack _$AudioTrackFromJson(Map<String, dynamic> json) => AudioTrack(
       id: json['id'] as String,
@@ -15,6 +19,16 @@ AudioTrack _$AudioTrackFromJson(Map<String, dynamic> json) => AudioTrack(
       lyricUrl: json['lyricUrl'] as String?,
       workId: (json['workId'] as num?)?.toInt(),
       hash: json['hash'] as String?,
+      sourcePath: json['sourcePath'] as String?,
+      subtitleWorkDirPath: json['subtitleWorkDirPath'] as String?,
+      age: json['age'] as String?,
+      sourceKey: json['sourceKey'] as String?,
+      audioVersion: json['audioVersion'] as String?,
+      language: json['language'] as String?,
+      requestHeaders: (json['requestHeaders'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const {},
     );
 
 Map<String, dynamic> _$AudioTrackToJson(AudioTrack instance) =>
@@ -29,6 +43,13 @@ Map<String, dynamic> _$AudioTrackToJson(AudioTrack instance) =>
       'lyricUrl': instance.lyricUrl,
       'workId': instance.workId,
       'hash': instance.hash,
+      'sourcePath': instance.sourcePath,
+      'subtitleWorkDirPath': instance.subtitleWorkDirPath,
+      'age': instance.age,
+      'sourceKey': instance.sourceKey,
+      'audioVersion': instance.audioVersion,
+      'language': instance.language,
+      'requestHeaders': instance.requestHeaders,
     };
 
 Playlist _$PlaylistFromJson(Map<String, dynamic> json) => Playlist(

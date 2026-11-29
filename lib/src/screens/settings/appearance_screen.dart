@@ -10,6 +10,8 @@ import '../work_card_display_settings_screen.dart';
 import '../../providers/theme_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../providers/locale_provider.dart';
+import '../../theme/listening_theme.dart';
+import '../../widgets/audience_mode_control.dart';
 
 /// Appearance settings screen — MD3 consolidated section.
 ///
@@ -36,7 +38,14 @@ class AppearanceScreen extends ConsumerWidget {
                   children: [
                     const SizedBox(height: 8),
 
-                    _buildThemeSection(context, ref, s),
+                    // The listening theme replaces theme options here.
+                    if (Theme.of(context).extension<ListeningColors>() != null)
+                      ListTile(
+                        title: Text(s.listeningThemeNote),
+                        trailing: const AudienceModeControl(),
+                      )
+                    else
+                      _buildThemeSection(context, ref, s),
                     const SizedBox(height: 16),
 
                     _buildLanguageCard(context, ref, s),

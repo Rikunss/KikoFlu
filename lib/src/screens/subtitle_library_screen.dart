@@ -13,6 +13,7 @@ import '../widgets/responsive_dialog.dart';
 import '../utils/file_icon_utils.dart';
 import '../utils/snackbar_util.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/content_access_gate.dart';
 
 /// Maps disk folder names to localized display names.
 String _localizedFolderTitle(BuildContext context, String diskName) {
@@ -813,6 +814,9 @@ class _SubtitleLibraryScreenState extends ConsumerState<SubtitleLibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, null)) {
+      return const ContentUnavailableScreen();
+    }
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;

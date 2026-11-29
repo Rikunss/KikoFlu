@@ -34,7 +34,7 @@ class AudioQueueManager {
   List<AudioTrack> get queue => List.unmodifiable(_queue);
   int get currentIndex => _currentIndex;
   AudioTrack? get currentTrack =>
-      _queue.isNotEmpty && _currentIndex < _queue.length
+      _currentIndex >= 0 && _currentIndex < _queue.length
           ? _queue[_currentIndex]
           : null;
   bool get hasNext => _currentIndex < _queue.length - 1;
@@ -94,7 +94,7 @@ class AudioQueueManager {
 
     final wasCurrent = index == _currentIndex;
     final currentTrackId =
-        (_queue.isNotEmpty && _currentIndex < _queue.length)
+        (_currentIndex >= 0 && _currentIndex < _queue.length)
             ? _queue[_currentIndex].id
             : null;
 
@@ -124,6 +124,27 @@ class AudioQueueManager {
     }
   }
 
+  /// Test hook: sets the queue without loading the first track.
+  void seed(List<AudioTrack> tracks) {
+    _queue
+      ..clear()
+      ..addAll(tracks);
+    _currentIndex = 0;
+  }
+
+  /// Drops tracks [keep] rejects without loading anything. Unless
+  /// [keepCurrent], nothing stays selected (index -1) until the user picks.
+  void retainWhere(
+    bool Function(AudioTrack track) keep, {
+    required bool keepCurrent,
+  }) {
+    final current = currentTrack;
+    _queue.retainWhere(keep);
+    _currentIndex = keepCurrent && current != null ? _queue.indexOf(current) : -1;
+    _queueController.add(List.from(_queue));
+    _currentTrackController.add(currentTrack);
+  }
+
   Future<void> clearQueue() async {
     _queue.clear();
     _currentIndex = 0;
@@ -142,7 +163,7 @@ class AudioQueueManager {
     if (oldIndex == newIndex) return;
 
     final currentTrackId =
-        (_queue.isNotEmpty && _currentIndex < _queue.length)
+        (_currentIndex >= 0 && _currentIndex < _queue.length)
             ? _queue[_currentIndex].id
             : null;
 

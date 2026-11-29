@@ -24,6 +24,7 @@ import 'pdf_preview_screen.dart';
 import 'explorer/explorer_helpers.dart';
 import 'explorer/explorer_file_tree.dart';
 import '../../l10n/app_localizations.dart';
+import 'content_access_gate.dart';
 
 /// 离线文件浏览器 - 显示已下载的文件
 /// 只显示硬盘上实际存在的文件，不显示未下载的文件
@@ -1081,6 +1082,9 @@ class _OfflineFileExplorerWidgetState
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, widget.work.age)) {
+      return const SizedBox.shrink();
+    }
     return _buildFileList();
   }
 

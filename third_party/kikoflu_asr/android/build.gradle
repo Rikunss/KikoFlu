@@ -1,0 +1,25 @@
+group 'com.kikoflu.asr'
+version '0.1.0'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.kikoflu.asr'
+    compileSdk 36
+    sourceSets.main.assets.srcDirs += ['../licenses']
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        minSdk 24
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path '../CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+}

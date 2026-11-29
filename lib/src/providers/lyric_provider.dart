@@ -124,6 +124,11 @@ class LyricState {
   }
 }
 
+/// Locally generated (Whisper) subtitle path for a track, used when the work
+/// ships none. Installed by the transcription provider.
+final generatedSubtitleLookupProvider =
+    StateProvider<Future<String?> Function(AudioTrack)?>((ref) => null);
+
 class LyricController extends StateNotifier<LyricState> {
   final Ref ref;
   /// Generation counter to cancel stale async operations (rapid track changes).
@@ -189,6 +194,16 @@ class LyricController extends StateNotifier<LyricState> {
           if (libraryLyricPath != null) {
             LogService.instance.debug('[Lyric] 从字幕库加载: $libraryLyricPath', tag: 'Playback');
             await loadLyricFromLocalFile(libraryLyricPath, generation: myGen);
+            return;
+          }
+        }
+
+        final generated = ref.read(generatedSubtitleLookupProvider);
+        if (generated != null) {
+          final generatedPath = await generated(track);
+          if (_isStale(myGen)) return;
+          if (generatedPath != null) {
+            await loadLyricFromLocalFile(generatedPath, generation: myGen);
             return;
           }
         }

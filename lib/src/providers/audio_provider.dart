@@ -12,6 +12,7 @@ import '../services/progress_sync_service.dart';
 import '../utils/audio_format_parser.dart';
 import 'settings_provider.dart';
 import 'history_provider.dart';
+import 'audience_provider.dart';
 import '../services/kikoeru_api_service.dart';
 
 /// Provider that tracks whether the hi-res ExoPlayer path is currently active.
@@ -198,6 +199,9 @@ class AudioPlayerController extends StateNotifier<AudioPlayerState> {
     final crossfadeMs = _ref.read(crossfadeDurationProvider);
     await _service.setCrossfadeDuration(Duration(milliseconds: crossfadeMs));
     state = state.copyWith(crossfadeDuration: Duration(milliseconds: crossfadeMs));
+
+    // Opens the playback guard; nothing plays or downloads before this.
+    await _ref.read(audienceProvider.notifier).initialize();
 
     _playerStateSub = _service.playerStateStream.listen((_) {
     });

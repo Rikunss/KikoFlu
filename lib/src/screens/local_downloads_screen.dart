@@ -745,7 +745,8 @@ class _LocalDownloadListState extends State<_LocalDownloadList> {
 
   @override
   Widget build(BuildContext context) {
-    final tasks = _allTasks;
+    final tasks =
+        _allTasks.where(DownloadService.instance.isTaskAllowed).toList();
     final completed = tasks.where((t) => t.status == DownloadStatus.completed).toList();
 
     final Map<int, List<DownloadTask>> allGrouped = {};

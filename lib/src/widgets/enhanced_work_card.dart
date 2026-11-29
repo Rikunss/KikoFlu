@@ -23,6 +23,7 @@ import 'tag_chip.dart';
 import 'va_chip.dart';
 import 'work_bookmark_manager.dart';
 import 'privacy_blur_cover.dart';
+import 'content_access_gate.dart';
 
 class EnhancedWorkCard extends ConsumerStatefulWidget {
   final Work work;
@@ -253,6 +254,9 @@ class _EnhancedWorkCardState extends ConsumerState<EnhancedWorkCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ContentAccessGate.permits(context, widget.work.age)) {
+      return const SizedBox.shrink();
+    }
     final theme = Theme.of(context);
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;

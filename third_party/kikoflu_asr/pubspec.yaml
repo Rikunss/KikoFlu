@@ -1,0 +1,17 @@
+name: kikoflu_asr
+description: KikoFlu local Whisper and native audio decoding bridge.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.12.1 <4.0.0'
+  flutter: '>=3.44.1'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      windows:
+        ffiPlugin: true
+      android:
+        ffiPlugin: true

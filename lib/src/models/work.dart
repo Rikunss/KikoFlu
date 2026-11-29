@@ -56,6 +56,9 @@ class Work extends Equatable {
   @JsonKey(name: 'source_url')
   final String? sourceUrl;
 
+  @JsonKey(name: 'source_id')
+  final String? sourceId; // catalog code, e.g. RJ/BJ/VJ
+
   @JsonKey(name: 'other_language_editions_in_db')
   final List<OtherLanguageEdition>? otherLanguageEditions;
 
@@ -87,6 +90,7 @@ class Work extends Equatable {
     this.children,
     this.blurHash,
     this.sourceUrl,
+    this.sourceId,
     this.otherLanguageEditions,
     this.localImportPath,
   });
@@ -94,6 +98,15 @@ class Work extends Equatable {
   factory Work.fromJson(Map<String, dynamic> json) {
     Map<String, dynamic> processingJson = json;
     bool isModified = false;
+
+    // ASMR.one/Kikoeru returns the age rating as age_category_string.
+    final age = processingJson['age'];
+    if ((age == null || (age is String && age.trim().isEmpty)) &&
+        processingJson['age_category_string'] != null) {
+      processingJson = Map<String, dynamic>.from(json);
+      processingJson['age'] = processingJson['age_category_string'];
+      isModified = true;
+    }
 
     if (processingJson['duration'] == null || processingJson['duration'] == 0) {
       if (processingJson['memo'] != null && processingJson['memo'] is Map) {
@@ -174,7 +187,9 @@ class Work extends Equatable {
     List<String>? images,
     String? description,
     List<AudioFile>? children,
+    String? blurHash,
     String? sourceUrl,
+    String? sourceId,
     List<OtherLanguageEdition>? otherLanguageEditions,
     String? localImportPath,
   }) {
@@ -200,7 +215,9 @@ class Work extends Equatable {
       images: images ?? this.images,
       description: description ?? this.description,
       children: children ?? this.children,
+      blurHash: blurHash ?? this.blurHash,
       sourceUrl: sourceUrl ?? this.sourceUrl,
+      sourceId: sourceId ?? this.sourceId,
       otherLanguageEditions:
           otherLanguageEditions ?? this.otherLanguageEditions,
       localImportPath: localImportPath ?? this.localImportPath,
@@ -232,6 +249,7 @@ class Work extends Equatable {
         children,
         blurHash,
         sourceUrl,
+        sourceId,
         otherLanguageEditions,
         localImportPath,
       ];

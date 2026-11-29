@@ -1,4 +1,6 @@
 import 'dart:convert';
+import '../models/audience_mode.dart';
+import 'audience_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/log_service.dart';
@@ -29,12 +31,12 @@ class SearchHistoryItem {
   });
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'keyword': keyword,
-        'displayText': displayText,
-        'timestamp': timestamp.toIso8601String(),
-        'searchParams': searchParams,
-      };
+    'id': id,
+    'keyword': keyword,
+    'displayText': displayText,
+    'timestamp': timestamp.toIso8601String(),
+    'searchParams': searchParams,
+  };
 
   factory SearchHistoryItem.fromJson(Map<String, dynamic> json) {
     return SearchHistoryItem(
@@ -62,10 +64,7 @@ class SearchHistoryState {
   final List<SearchHistoryItem> items;
   final bool isLoading;
 
-  const SearchHistoryState({
-    this.items = const [],
-    this.isLoading = false,
-  });
+  const SearchHistoryState({this.items = const [], this.isLoading = false});
 
   SearchHistoryState copyWith({
     List<SearchHistoryItem>? items,
@@ -80,10 +79,11 @@ class SearchHistoryState {
 
 /// 搜索历史 Notifier
 class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
-  static const String _preferenceKey = 'search_history';
-  static const int _maxHistoryItems = 20;
+  final String preferenceKey;
+  static const int _maxHistoryItems = 20; // 最多保存20条记录
 
-  SearchHistoryNotifier() : super(const SearchHistoryState(isLoading: true)) {
+  SearchHistoryNotifier({this.preferenceKey = 'search_history'})
+    : super(const SearchHistoryState(isLoading: true)) {
     _loadHistory();
   }
 
@@ -91,7 +91,8 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
   Future<void> _loadHistory() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final jsonString = prefs.getString(_preferenceKey);
+      final jsonString = prefs.getString(preferenceKey);
+      if (!mounted) return;
 
       if (jsonString != null) {
         final List<dynamic> jsonList = json.decode(jsonString);
@@ -104,6 +105,7 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
         state = const SearchHistoryState(isLoading: false);
       }
     } catch (e) {
+      if (!mounted) return;
       state = const SearchHistoryState(isLoading: false);
     }
   }
@@ -112,8 +114,9 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
   Future<void> _saveHistory() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
       final jsonList = state.items.map((e) => e.toJson()).toList();
-      await prefs.setString(_preferenceKey, json.encode(jsonList));
+      await prefs.setString(preferenceKey, json.encode(jsonList));
     } catch (e) {
       LogService.instance.warning('[SearchHistory] Failed to save history: $e', tag: 'Settings');
     }
@@ -125,6 +128,7 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
     required String displayText,
     Map<String, dynamic>? searchParams,
   }) async {
+    // 创建新记录
     final newItem = SearchHistoryItem(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       keyword: keyword,
@@ -133,11 +137,15 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
       searchParams: searchParams,
     );
 
-    final updatedItems =
-        state.items.where((item) => item.keyword != keyword).toList();
+    // 移除相同关键词的旧记录
+    final updatedItems = state.items
+        .where((item) => item.keyword != keyword)
+        .toList();
 
+    // 添加新记录到开头
     updatedItems.insert(0, newItem);
 
+    // 限制历史记录数量
     if (updatedItems.length > _maxHistoryItems) {
       updatedItems.removeRange(_maxHistoryItems, updatedItems.length);
     }
@@ -163,5 +171,10 @@ class SearchHistoryNotifier extends StateNotifier<SearchHistoryState> {
 /// 搜索历史 Provider
 final searchHistoryProvider =
     StateNotifierProvider<SearchHistoryNotifier, SearchHistoryState>((ref) {
-  return SearchHistoryNotifier();
-});
+      final mode = ref.watch(audienceProvider.select((state) => state.mode));
+      return SearchHistoryNotifier(
+        preferenceKey: mode == AudienceMode.general
+            ? 'search_history_general_v1'
+            : 'search_history',
+      );
+    });

@@ -4216,6 +4216,239 @@ class SZh extends S {
 
   @override
   String get aiStorageUsed => 'Storage Used';
+
+  @override
+  String get listeningLibrary => '你的资料库';
+
+  @override
+  String get listeningSearchHint => '想听些什么？';
+
+  @override
+  String get audienceModeLabel => '年龄模式';
+
+  @override
+  String get audienceGeneral => '全年龄';
+
+  @override
+  String get audienceRestricted => '受限';
+
+  @override
+  String get audienceUnavailable => '此作品在全年龄模式下隐藏。';
+
+  @override
+  String get audiencePreparing => '正在准备资料库…';
+
+  @override
+  String get audienceChangeFailed => '无法完成模式切换，请重试。';
+
+  @override
+  String get listeningNowPlaying => '正在播放';
+
+  @override
+  String get listeningQueue => '播放队列';
+
+  @override
+  String get listeningSubtitles => '字幕';
+
+  @override
+  String get listeningNoSubtitles => '此音轨暂无字幕。';
+
+  @override
+  String get listeningContinue => '继续收听';
+
+  @override
+  String get listeningDiscover => '发现新的喜爱作品';
+
+  @override
+  String get listeningBrowseAll => '浏览全部';
+
+  @override
+  String get listeningSources => '来源';
+
+  @override
+  String get listeningSourceInfo => '此版本使用已连接的 Kikoeru 服务器，更多来源正在计划中。';
+
+  @override
+  String get listeningNothingPlaying => '选择音轨开始收听。';
+
+  @override
+  String get listeningOfflineLibrary => '打开离线资料库';
+
+  @override
+  String get listeningThemeNote => '收听界面的配色跟随全年龄或受限模式。';
+
+  @override
+  String get listeningPrevious => '上一首';
+
+  @override
+  String get listeningNext => '下一首';
+
+  @override
+  String get playlistDisplayFormatList => '列表';
+
+  @override
+  String get sourceBrowse => 'Browse sources';
+
+  @override
+  String get sourceLanguage => 'Audio language';
+
+  @override
+  String get sourceAllLanguages => 'All languages';
+
+  @override
+  String get sourceEnglish => 'English';
+
+  @override
+  String get sourceJapanese => 'Japanese';
+
+  @override
+  String get sourceUnknown => 'Unknown';
+
+  @override
+  String get sourceLibrary => 'Source library';
+
+  @override
+  String get sourceLoadMore => 'Load more';
+
+  @override
+  String get sourceEmpty =>
+      'No matching works on this page. Try another page or source.';
+
+  @override
+  String get sourceOpenWebsite => 'Open original website';
+
+  @override
+  String get sourceUnavailable => 'Unavailable';
+
+  @override
+  String get sourceArchiveReason =>
+      'ASMRchive has no verified supported external client interface. Its operator discourages listening clients and scraping.';
+
+  @override
+  String get sourceAdvancedSearch => 'Kikoeru filters and advanced search';
+
+  @override
+  String get sourceQualityUnknown => 'Quality unknown';
+
+  @override
+  String get sourceOffline => 'Offline';
+
+  @override
+  String get sourceDownload => 'Download';
+
+  @override
+  String get sourcePlay => 'Play';
+
+  @override
+  String get sourceSaved => 'Saved for offline listening';
+
+  @override
+  String get sourcePreparing => 'Preparing recording…';
+
+  @override
+  String get sourceNoSelection => 'Select a source to browse';
+
+  @override
+  String get sourceDownloadFailed => 'Download failed';
+
+  @override
+  String get sourceVariants => 'Available recordings';
+
+  @override
+  String get transcriptionTitle => 'Local subtitles';
+
+  @override
+  String get transcriptionOff => 'Off';
+
+  @override
+  String get transcriptionBefore => 'Generate before listening';
+
+  @override
+  String get transcriptionWhile => 'Generate while listening';
+
+  @override
+  String get transcriptionEnableHint =>
+      'Runs independently on this device. Download or import a multilingual Whisper model first.';
+
+  @override
+  String get transcriptionTiny => 'Tiny multilingual (about 75 MB)';
+
+  @override
+  String get transcriptionModel => 'Speech model';
+
+  @override
+  String get transcriptionDownloadModel => 'Download model';
+
+  @override
+  String get transcriptionImportModel => 'Import verified model';
+
+  @override
+  String get transcriptionDeleteModel => 'Delete model';
+
+  @override
+  String get transcriptionGenerate => 'Generate subtitles';
+
+  @override
+  String get transcriptionSkip => 'Play without subtitles';
+
+  @override
+  String get transcriptionProgress => 'Preparing subtitles';
+
+  @override
+  String get transcriptionLag => 'Generation may lag behind playback';
+
+  @override
+  String get transcriptionNoSpeech => 'No speech detected';
+
+  @override
+  String get transcriptionReady => 'Subtitles ready';
+
+  @override
+  String get transcriptionMissingModel =>
+      'Download or import a Whisper model in Local subtitles';
+
+  @override
+  String get transcriptionStorage =>
+      'Model and generated subtitles are stored on this device';
+
+  @override
+  String get transcriptionResume => 'Resume interrupted generation';
+
+  @override
+  String get transcriptionLanguage => 'Spoken language';
+
+  @override
+  String get transcriptionAuto => 'Detect automatically';
+
+  @override
+  String get transcriptionNoTrack =>
+      'Select a recording to generate its subtitles';
+
+  @override
+  String get transcriptionModelReady => 'Model ready';
+
+  @override
+  String get transcriptionNotReady => 'Model not downloaded';
+
+  @override
+  String get transcriptionJobs => 'Generation jobs';
+
+  @override
+  String get transcriptionEngineMissing =>
+      'The local speech engine is unavailable. Rebuild the app with the native ASR plugin.';
+
+  @override
+  String get transcriptionGenerated => 'Generated subtitles';
+
+  @override
+  String get transcriptionBase => 'Base multilingual (about 142 MB)';
+
+  @override
+  String get sourceOpenPlayer => 'Open player';
+
+  @override
+  String get sourcePublishedFiles =>
+      'Files published by this source. Some pages provide one combined recording.';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -8433,4 +8666,237 @@ class SZhHant extends SZh {
 
   @override
   String get aiStorageUsed => 'Storage Used';
+
+  @override
+  String get listeningLibrary => '你的資料庫';
+
+  @override
+  String get listeningSearchHint => '想聽些什麼？';
+
+  @override
+  String get audienceModeLabel => '年齡模式';
+
+  @override
+  String get audienceGeneral => '全年齡';
+
+  @override
+  String get audienceRestricted => '受限';
+
+  @override
+  String get audienceUnavailable => '此作品在全年齡模式下隱藏。';
+
+  @override
+  String get audiencePreparing => '正在準備資料庫…';
+
+  @override
+  String get audienceChangeFailed => '無法完成模式切換，請重試。';
+
+  @override
+  String get listeningNowPlaying => '正在播放';
+
+  @override
+  String get listeningQueue => '播放佇列';
+
+  @override
+  String get listeningSubtitles => '字幕';
+
+  @override
+  String get listeningNoSubtitles => '此音軌暫無字幕。';
+
+  @override
+  String get listeningContinue => '繼續收聽';
+
+  @override
+  String get listeningDiscover => '發現新的喜愛作品';
+
+  @override
+  String get listeningBrowseAll => '瀏覽全部';
+
+  @override
+  String get listeningSources => '來源';
+
+  @override
+  String get listeningSourceInfo => '此版本使用已連接的 Kikoeru 伺服器，更多來源正在規劃中。';
+
+  @override
+  String get listeningNothingPlaying => '選擇音軌開始收聽。';
+
+  @override
+  String get listeningOfflineLibrary => '開啟離線資料庫';
+
+  @override
+  String get listeningThemeNote => '收聽介面的配色跟隨全年齡或受限模式。';
+
+  @override
+  String get listeningPrevious => '上一首';
+
+  @override
+  String get listeningNext => '下一首';
+
+  @override
+  String get playlistDisplayFormatList => '列表';
+
+  @override
+  String get sourceBrowse => 'Browse sources';
+
+  @override
+  String get sourceLanguage => 'Audio language';
+
+  @override
+  String get sourceAllLanguages => 'All languages';
+
+  @override
+  String get sourceEnglish => 'English';
+
+  @override
+  String get sourceJapanese => 'Japanese';
+
+  @override
+  String get sourceUnknown => 'Unknown';
+
+  @override
+  String get sourceLibrary => 'Source library';
+
+  @override
+  String get sourceLoadMore => 'Load more';
+
+  @override
+  String get sourceEmpty =>
+      'No matching works on this page. Try another page or source.';
+
+  @override
+  String get sourceOpenWebsite => 'Open original website';
+
+  @override
+  String get sourceUnavailable => 'Unavailable';
+
+  @override
+  String get sourceArchiveReason =>
+      'ASMRchive has no verified supported external client interface. Its operator discourages listening clients and scraping.';
+
+  @override
+  String get sourceAdvancedSearch => 'Kikoeru filters and advanced search';
+
+  @override
+  String get sourceQualityUnknown => 'Quality unknown';
+
+  @override
+  String get sourceOffline => 'Offline';
+
+  @override
+  String get sourceDownload => 'Download';
+
+  @override
+  String get sourcePlay => 'Play';
+
+  @override
+  String get sourceSaved => 'Saved for offline listening';
+
+  @override
+  String get sourcePreparing => 'Preparing recording…';
+
+  @override
+  String get sourceNoSelection => 'Select a source to browse';
+
+  @override
+  String get sourceDownloadFailed => 'Download failed';
+
+  @override
+  String get sourceVariants => 'Available recordings';
+
+  @override
+  String get transcriptionTitle => 'Local subtitles';
+
+  @override
+  String get transcriptionOff => 'Off';
+
+  @override
+  String get transcriptionBefore => 'Generate before listening';
+
+  @override
+  String get transcriptionWhile => 'Generate while listening';
+
+  @override
+  String get transcriptionEnableHint =>
+      'Runs independently on this device. Download or import a multilingual Whisper model first.';
+
+  @override
+  String get transcriptionTiny => 'Tiny multilingual (about 75 MB)';
+
+  @override
+  String get transcriptionModel => 'Speech model';
+
+  @override
+  String get transcriptionDownloadModel => 'Download model';
+
+  @override
+  String get transcriptionImportModel => 'Import verified model';
+
+  @override
+  String get transcriptionDeleteModel => 'Delete model';
+
+  @override
+  String get transcriptionGenerate => 'Generate subtitles';
+
+  @override
+  String get transcriptionSkip => 'Play without subtitles';
+
+  @override
+  String get transcriptionProgress => 'Preparing subtitles';
+
+  @override
+  String get transcriptionLag => 'Generation may lag behind playback';
+
+  @override
+  String get transcriptionNoSpeech => 'No speech detected';
+
+  @override
+  String get transcriptionReady => 'Subtitles ready';
+
+  @override
+  String get transcriptionMissingModel =>
+      'Download or import a Whisper model in Local subtitles';
+
+  @override
+  String get transcriptionStorage =>
+      'Model and generated subtitles are stored on this device';
+
+  @override
+  String get transcriptionResume => 'Resume interrupted generation';
+
+  @override
+  String get transcriptionLanguage => 'Spoken language';
+
+  @override
+  String get transcriptionAuto => 'Detect automatically';
+
+  @override
+  String get transcriptionNoTrack =>
+      'Select a recording to generate its subtitles';
+
+  @override
+  String get transcriptionModelReady => 'Model ready';
+
+  @override
+  String get transcriptionNotReady => 'Model not downloaded';
+
+  @override
+  String get transcriptionJobs => 'Generation jobs';
+
+  @override
+  String get transcriptionEngineMissing =>
+      'The local speech engine is unavailable. Rebuild the app with the native ASR plugin.';
+
+  @override
+  String get transcriptionGenerated => 'Generated subtitles';
+
+  @override
+  String get transcriptionBase => 'Base multilingual (about 142 MB)';
+
+  @override
+  String get sourceOpenPlayer => 'Open player';
+
+  @override
+  String get sourcePublishedFiles =>
+      'Files published by this source. Some pages provide one combined recording.';
 }

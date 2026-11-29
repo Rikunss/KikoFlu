@@ -6,6 +6,7 @@ import '../models/work.dart';
 import '../providers/works_provider.dart';
 import '../utils/responsive_grid_helper.dart';
 import '../utils/scroll_optimization.dart';
+import 'content_access_gate.dart';
 import 'enhanced_work_card.dart';
 
 class WorksGridView extends StatelessWidget {
@@ -28,6 +29,19 @@ class WorksGridView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Drop works hidden by the audience mode so the grid has no empty cells.
+    final visible =
+        works.where((w) => ContentAccessGate.permits(context, w.age)).toList();
+    if (visible.length != works.length) {
+      return WorksGridView(
+        works: visible,
+        layoutType: layoutType,
+        scrollController: scrollController,
+        isLoading: isLoading,
+        showEndMessage: showEndMessage,
+        paginationWidget: paginationWidget,
+      );
+    }
     final size = MediaQuery.of(context).size;
     final orientation = MediaQuery.orientationOf(context);
 

@@ -5,6 +5,7 @@ import '../widgets/history_work_card.dart';
 import '../widgets/pagination_bar.dart';
 import '../utils/scroll_optimization.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/content_access_gate.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -24,7 +25,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
   Widget build(BuildContext context) {
     super.build(context);
 
-    final history = ref.watch(historyProvider.select((s) => s.records));
+    final history = ref
+        .watch(historyProvider.select((s) => s.records))
+        .where((record) => ContentAccessGate.permits(context, record.work.age))
+        .toList();
     final isLoading = ref.watch(historyProvider.select((s) => s.isLoading));
     final (currentPage, totalCount, pageSize, hasMore) = ref.watch(
       historyProvider.select(
