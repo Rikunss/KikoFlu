@@ -25,13 +25,21 @@ set(GGML_F16C OFF CACHE BOOL "" FORCE)
 set(GGML_BMI2 OFF CACHE BOOL "" FORCE)
 set(GGML_CPU_ALL_VARIANTS OFF CACHE BOOL "" FORCE)
 set(GGML_BACKEND_DL OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(kiko_whisper
-  URL https://github.com/ggml-org/whisper.cpp/archive/2eeeba56e9edd762b4b38467bab96c2517163158.tar.gz)
-FetchContent_MakeAvailable(kiko_whisper)
-# This is an embedded dependency, not a separately installed SDK. Linked
-# targets still build, but its headers/static libraries/install rules stay out
-# of Flutter's runtime bundle. This works with Android's CMake 3.22 as well.
-set_property(DIRECTORY "${kiko_whisper_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL TRUE)
+# Desktop Flutter builds all plugins in one CMake project. When the app also
+# ships whisper_ggml_plus, its `whisper`/`ggml` targets already exist there and
+# a second copy collides (CMP0002); link to theirs instead (resolved at
+# generate time, so plugin order does not matter).
+if(EXISTS "${CMAKE_SOURCE_DIR}/flutter/ephemeral/.plugin_symlinks/whisper_ggml_plus")
+  message(STATUS "kikoflu_asr: using whisper from whisper_ggml_plus")
+else()
+  FetchContent_Declare(kiko_whisper
+    URL https://github.com/ggml-org/whisper.cpp/archive/2eeeba56e9edd762b4b38467bab96c2517163158.tar.gz)
+  FetchContent_MakeAvailable(kiko_whisper)
+  # This is an embedded dependency, not a separately installed SDK. Linked
+  # targets still build, but its headers/static libraries/install rules stay out
+  # of Flutter's runtime bundle. This works with Android's CMake 3.22 as well.
+  set_property(DIRECTORY "${kiko_whisper_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL TRUE)
+endif()
 add_library(kikoflu_asr SHARED src/asr_bridge.cpp)
 target_compile_features(kikoflu_asr PRIVATE cxx_std_17)
 target_link_libraries(kikoflu_asr PRIVATE whisper)
